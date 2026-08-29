@@ -198,6 +198,24 @@ Use the installed-skill location exposed by the current agent when available. Ot
 1. `~/.claude/skills/<skill-name>/` (user install)
 2. `.claude/skills/<skill-name>/` (project install)
 
+**Cursor:**
+
+1. `~/.cursor/skills/<skill-name>/` (user install)
+2. `.cursor/skills/<skill-name>/` (project install)
+
+**Cline (CLI, VS Code, and VS Code Insiders — same user skill roots):**
+
+1. `~/.cline/skills/<skill-name>/` (user install)
+2. `~/.agents/skills/<skill-name>/` (user install; Cline also scans this path)
+3. `.cline/skills/<skill-name>/` (workspace)
+4. `.agents/skills/<skill-name>/` (workspace)
+
+**Codex:**
+
+1. Marketplace plugin install (`codex plugin add diagram-design@diagram-design`) — skill root inside the plugin cache
+2. `~/.agents/skills/<skill-name>/` when using an editable clone symlink
+3. Repository `AGENTS.md` when the checkout is the working directory
+
 **Factory Droid:**
 
 1. `~/.factory/skills/<skill-name>/` (personal install)
