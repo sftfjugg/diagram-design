@@ -147,6 +147,8 @@ pi install https://github.com/cathrynlavery/diagram-design
 
 Run `/reload` in an open Pi session. Pi makes the skill available for matching diagram requests; use `/skill:diagram-design` to invoke it explicitly. Pi also loads the `/export-diagram`, `/import-mermaid`, `/profile`, and `/doctor` prompt templates. The unpinned Git install is intentional: Pi has no automatic package refresh, so run `pi update --extensions` to pull merged updates.
 
+**Cursor, Cline CLI, Cline in VS Code / Insiders:** symlink or junction the inner skill `skills/diagram-design/` into `~/.cursor/skills/`, `~/.cline/skills/`, and `~/.agents/skills/` (Cline scans both Cline and `.agents` user skill roots). This repository also commits workspace loaders under `.cline/skills/`, `.cursor/skills/`, and `.github/skills/` plus [`AGENTS.md`](AGENTS.md). Full host matrix: [`docs/cookbook.md`](docs/cookbook.md) recipe R0.
+
 > **One-time migration:** an existing standalone `npx skills add` copy will not start following the Codex marketplace automatically. Remove that standalone copy, then use the Codex marketplace commands above. Likewise, uninstall a personal Cowork copy and reinstall Diagram Design from your organization's marketplace. Future marketplace version bumps then flow through each client's native update path.
 
 ### Editable install
@@ -161,6 +163,11 @@ pi install ~/code/diagram-design
 
 # Claude Code: symlink the inner skill
 ln -s ~/code/diagram-design/skills/diagram-design ~/.claude/skills/diagram-design
+
+# Cursor / Cline / Codex-compatible user skills (same inner path)
+ln -s ~/code/diagram-design/skills/diagram-design ~/.cursor/skills/diagram-design
+ln -s ~/code/diagram-design/skills/diagram-design ~/.cline/skills/diagram-design
+ln -s ~/code/diagram-design/skills/diagram-design ~/.agents/skills/diagram-design
 ```
 
 The shared skill lives at `skills/diagram-design/`. Pi discovers it through the repo's standard `skills/` package directory; Claude Code, Codex, Factory Droid, and other Agent Skills-compatible tools use the same files.
@@ -245,6 +252,8 @@ xdg-open skills/diagram-design/assets/index.html  # Linux
 # (branching refresh uses the ALT combined-fragment grammar in type-sequence.md;
 #  see skills/diagram-design/assets/example-sequence-oauth.html — not a full authorize-code handshake)
 ```
+
+Operator recipes (editable clone, first diagram, brand, import, export, Windows junctions, prompt pack) live in [`docs/cookbook.md`](docs/cookbook.md).
 
 Your agent will pick the right type, build the HTML, and save it. You can also start from a template directly:
 
@@ -349,6 +358,10 @@ Progressive disclosure. `SKILL.md` routes behavior first when needed, then layou
 
 ```
 diagram-design/
+├── AGENTS.md                        — host-neutral pointer to the skill and cookbook
+├── .cline/skills/diagram-design/SKILL.md — Cline CLI / VS Code workspace loader
+├── .cursor/skills/diagram-design-playbook/SKILL.md — Cursor operator playbook
+├── .github/skills/diagram-design/SKILL.md — Copilot / VS Code agent loader
 ├── .agents/plugins/marketplace.json — Codex marketplace catalog
 ├── .claude-plugin/                  — Claude marketplace + plugin manifest
 ├── .codex-plugin/                   — Codex plugin manifest
@@ -436,6 +449,7 @@ diagram-design/
 │       ├── sample-flowchart.mmd
 │       ├── sample-readme-with-mermaid.md
 │       └── sample-adversarial.mmd
+├── docs/cookbook.md                 — operator playbook (recipes, not the design system)
 ├── docs/adr/                        — short records of settled design decisions
 └── docs/screenshots/                — README images + source-digest manifest.json
 ```
